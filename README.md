@@ -22,6 +22,28 @@
 
 > 本仓公开的是**方法、模板与可核对记录**，不是既成结论。判定与数字以带锚点的 `docs/` / `ledger/` 记录为准；未经外部复核的主张一律默认 **Suspended**，编译或自检通过不等于语义正确。
 
+## 目录说明
+
+| 目录 | 用途 |
+|---|---|
+| `tools/` | `m_pipeline.py`（单命令流水线）、`integration_test.py`（跨仓契约 C1–C5） |
+| `docs/` | 立项说明书、数据纪律、复用矩阵等治理文档 |
+| `templates/` | 预注册模板、阶段门评审表 |
+| `ledger/` | 追加式台账：每条判定的五态结论与原始文件哈希，只追加不改写 |
+
+## 复现命令
+
+```bash
+# 跨仓契约集成测试（与 CI 一致，不访问网络）
+python3 tools/integration_test.py
+
+# 语法与台账自检
+python3 -m compileall -q .
+```
+
+**未在本机验证**：
+- `python3 tools/m_pipeline.py --config pipeline.json`：仓内未附 `pipeline.json` 样例（格式见脚本头部 docstring），**未在本机验证**。
+
 ## 🔗 关联项目
 
 | 项目 | 关系 |
