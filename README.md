@@ -2,8 +2,8 @@
 
 
 > [!NOTE]
-> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-10 · 13 次提交 · **千界花园 M1 系**
-> 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/yimeng2026/garden-registry)
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-25 · 提交历史见 [commits](https://github.com/YIMENGLAOSHI/garden-pipeline/commits/main) · **千界花园 M1 系**
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
 
 预注册→实验→零模型→五态→null 登记→元审计，一条命令串完 24 条线的公共底座。
 
@@ -48,8 +48,8 @@ python3 -m compileall -q .
 
 | 项目 | 关系 |
 |---|---|
-| [garden-fcf](https://github.com/yimeng2026/garden-fcf) | FCF 校验 |
-| [garden-null-registry](https://github.com/yimeng2026/garden-null-registry) | null 登记输出 |
-| [garden-gatekeeper](https://github.com/yimeng2026/garden-gatekeeper) | 验收检查输出 |
+| [garden-fcf](https://github.com/YIMENGLAOSHI/garden-fcf) | FCF 校验 |
+| [garden-null-registry](https://github.com/YIMENGLAOSHI/garden-null-registry) | null 登记输出 |
+| [garden-gatekeeper](https://github.com/YIMENGLAOSHI/garden-gatekeeper) | 验收检查输出 |
 
-**完整目录**：[garden-index](https://github.com/yimeng2026/garden-index)
+**完整目录**：[garden-index](https://github.com/YIMENGLAOSHI/garden-index)
