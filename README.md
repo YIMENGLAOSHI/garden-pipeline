@@ -44,6 +44,8 @@ python3 -m compileall -q .
 **未在本机验证**：
 - `python3 tools/m_pipeline.py --config pipeline.json`：仓内未附 `pipeline.json` 样例（格式见脚本头部 docstring），**未在本机验证**。
 
+流水线中的每个 `experiment_data` 文件都必须存在，并提供匹配的 SHA-256。
+
 ## 🔗 关联项目
 
 | 项目 | 关系 |
