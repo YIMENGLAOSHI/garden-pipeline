@@ -14,6 +14,8 @@ pipeline.json 示例：
   "null_registry": "https://github.com/yimeng2026/garden-null-registry"
 }
 
+每个 experiment_data 文件都必须存在，并提供匹配的 SHA-256。
+
 步骤：
   1. 预注册校验（字段完备性）
   2. FCF schema 校验
@@ -45,12 +47,26 @@ def run(cfg):
     # 2. file hashes
     for f in cfg.get("experiment_data", []):
         path, expect = f.get("file"), f.get("sha256")
-        if path and os.path.exists(path):
-            got = hashlib.sha256(open(path, "rb").read()).hexdigest()
-            if expect and got != expect:
-                ok_all &= step("文件哈希 %s" % path, False, "expect %s got %s" % (expect[:12], got[:12]))
-                continue
-        ok_all &= step("文件 %s" % path, True, "哈希 %s" % got[:12] if expect else "新文件")
+        if not path:
+            ok_all &= step("实验文件", False, "缺少文件路径")
+            continue
+        if not isinstance(expect, str) or not expect.strip():
+            ok_all &= step("文件哈希 %s" % path, False, "缺少期望 SHA-256")
+            continue
+        if not os.path.isfile(path):
+            ok_all &= step("文件 %s" % path, False, "不存在或不是普通文件")
+            continue
+
+        try:
+            with open(path, "rb") as data_file:
+                got = hashlib.sha256(data_file.read()).hexdigest()
+        except OSError as error:
+            ok_all &= step("文件 %s" % path, False, "读取失败: %s" % error)
+            continue
+        if got != expect.strip().lower():
+            ok_all &= step("文件哈希 %s" % path, False, "expect %s got %s" % (expect[:12], got[:12]))
+            continue
+        ok_all &= step("文件 %s" % path, True, "哈希 %s" % got[:12])
 
     # 3. stop conditions present
     sc = cfg.get("stop_conditions", [])
